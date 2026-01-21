@@ -1,8 +1,9 @@
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
   import { onMount } from "svelte";
-  import type { Artists } from "../types/api";
+  import type { Artist, Artists } from "../types/api";
   import { getContent } from "../helpers/helpers";
+    import { goto } from "$app/navigation";
 
   let artists: Artists | null = $state(null);
 
@@ -16,6 +17,11 @@
       console.warn('error: ', err);
     }
   })
+
+  const handleArtistClick = async (artist: Artist) => {
+    console.log(artist)
+    goto(`artists/${artist.Id}`)
+  }
 
 </script>
 
@@ -32,9 +38,9 @@
     <h2>Artists</h2>
     <div class="artists-container">
       {#each artists?.Items as artist}
-        <div>
+        <button onclick={() => handleArtistClick(artist)}>
           {artist.Name}
-        </div>
+        </button>
       {/each}
     </div>
   </section>
@@ -65,7 +71,7 @@
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 1rem;
 
-    div {
+    button {
       background-color: var(--secondary-bg);
       padding: 1rem;
       border-radius: 100%;
@@ -74,6 +80,10 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      color: var(--text-light);
+      border: none;
+      font-size: inherit;
+      cursor: pointer;
     }
   }
 
