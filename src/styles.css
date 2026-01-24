@@ -19,3 +19,8 @@ body {
     background-color: var(--primary-bg);
     color: var(--text-light);
 }
+
+:where(button) {
+    background-color: transparent;
+    border: none;
+}
