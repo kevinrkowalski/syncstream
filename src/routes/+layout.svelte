@@ -1,21 +1,24 @@
 <script lang="ts">
   import '../styles.css';
   import ChevronLeft from '@lucide/svelte/icons/chevron-left';
-  import ChevronRight from '@lucide/svelte/icons/chevron-right'
+  import ChevronRight from '@lucide/svelte/icons/chevron-right';
 
 </script>
 
 <main class="container">
   <aside>
     <h1>SyncStream</h1>
-    <ul>
-      <li>Artists</li>
-      <li>Albumns</li>
-      <li>Tracks</li>
-    </ul>
+    <hr />
+    <nav class="sidebar-nav">
+      <ul>
+        <li>Artists</li>
+        <li>Albums</li>
+        <li>Tracks</li>
+      </ul>
+    </nav>
   </aside>
   <section>
-    <nav>
+    <nav class="top-nav">
       <button onclick={() => window?.history.back()} aria-label="go back">
         <ChevronLeft />
       </button>
@@ -49,7 +52,7 @@
     position: relative;
   }
 
-  nav {
+  .top-nav {
     position: sticky;
     top: 0;
     left: 0;
@@ -66,12 +69,27 @@
     }
   }
 
+  .sidebar-nav {
+    margin-top: 2rem;
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+
   .page-content {
     padding: 1rem var(--container-pad);
   }
 
   h1 {
     margin-bottom: 2rem;
+  }
+
+  hr {
+    opacity: 0.5;
   }
 
 </style>

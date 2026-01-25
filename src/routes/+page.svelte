@@ -1,21 +1,9 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import type { Artist, Artists } from "../types/api";
-  import { getContent } from "../helpers/helpers";
-    import { goto } from "$app/navigation";
+  import type { Artist } from "../types/api";
+  import { goto } from "$app/navigation";
+  import type { PageProps } from './$types';
 
-  let artists: Artists | null = $state(null);
-
-
-  onMount(async () => {
-    try {
-      const content = await getContent('Artists/AlbumArtists')
-      artists = content
-      console.log(content)
-    } catch (err) {
-      console.warn('error: ', err);
-    }
-  })
+  let { data }: PageProps = $props();
 
   const handleArtistClick = async (artist: Artist) => {
     console.log(artist)
@@ -27,7 +15,7 @@
 
     <h2>Artists</h2>
     <div class="artists-container">
-      {#each artists?.Items as artist}
+      {#each data.artists?.Items as artist}
         <button onclick={() => handleArtistClick(artist)}>
           {artist.Name}
         </button>
