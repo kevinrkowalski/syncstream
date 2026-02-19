@@ -46,3 +46,31 @@ export interface Albums {
     Items: Album[],
     TotalRecordCount: number
 }
+
+export interface AudioTrack {
+    Name: string;
+    ServerId: string;
+    Id: string;
+    RunTimeTicks: number;
+    IndexNumber: number;
+    ParentIndexNumber: number;
+    IsFolder: boolean;
+    Type: string;
+    ParentBackdropItemId: string;
+    ParentBackdropImageTags: string[];
+    Artists: string[];
+    ArtistItems: AlbumArtistItem[];
+    Composers: string[];
+    Album: string;
+    AlbumId: string;
+    AlbumArtist: string;
+    AlbumArtists: AlbumArtistItem[];
+    ImageTags: Record<string, string>;
+    BackdropImageTags: string[];
+    MediaType: string;
+}
+
+export interface AlbumTracks {
+    Items: AudioTrack[];
+    TotalRecordCount: number;
+}
