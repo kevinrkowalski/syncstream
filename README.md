@@ -43,4 +43,4 @@ Prerequisites: Node.js, Rust and the [Tauri system dependencies](https://tauri.a
 
 ## License
 
-GPL-3.0 (see [LICENSE](LICENSE)). Note: `package.json` still says MIT; the two should be made to match.
+GPL-3.0 (see [LICENSE](LICENSE)).
